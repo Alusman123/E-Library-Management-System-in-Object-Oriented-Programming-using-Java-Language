@@ -150,3 +150,10 @@ public static void main(String[] args) {
             System.out.println("5. Borrow Book");
             System.out.println("6. Return Book");
             System.out.println("7. Total Books Created");
+System.out.println("8. Exit");
+            System.out.print("Choice: ");
+            String choice = sc.nextLine();
+
+            if (choice.equals("1")) {
+                for (LibraryItem item : books) {
+                    item.showInfo(); // Dynamic polymorphism
