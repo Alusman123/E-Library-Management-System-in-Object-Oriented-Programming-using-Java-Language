@@ -137,3 +137,16 @@ public class Main {
 
 public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        // Sample books
+        books.add(new EBook("B01", "Dosage of Serotonin", "Drama", "2026-10-15", "Vina"));
+        books.add(new EBook("B02", "Java OOP Basics", "Education", "2026-08-20", "J. Cruz"));
+
+        while (true) {
+            System.out.println("\n--- E-LIBRARY MENU ---");
+            System.out.println("1. View Books");
+            System.out.println("2. Add Book");
+            System.out.println("3. Search by ID");
+            System.out.println("4. Search by Title");
+            System.out.println("5. Borrow Book");
+            System.out.println("6. Return Book");
+            System.out.println("7. Total Books
