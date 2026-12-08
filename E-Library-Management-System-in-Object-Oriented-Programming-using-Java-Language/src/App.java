@@ -4,10 +4,12 @@ import java.util.Scanner;
 // [INTERFACE] - Defines standard borrowing actions
 interface Borrowable {
     void borrowBook(String borrower);
+
     void returnBook();
 }
 
-// [ABSTRACT CLASS] - Base blueprint for library items; cannot be instantiated directly
+// [ABSTRACT CLASS] - Base blueprint for library items; cannot be instantiated
+// directly
 abstract class LibraryItem implements Borrowable {
     // [ENCAPSULATION] - Private fields accessed via getters/setters
     private String id;
@@ -18,7 +20,8 @@ abstract class LibraryItem implements Borrowable {
     // [STATIC FIELD] - Shared counter across all created items
     private static int itemCount = 0;
 
-    // [CONSTRUCTOR OVERLOADING] - Default and parameterized constructors using 'this'
+    // [CONSTRUCTOR OVERLOADING] - Default and parameterized constructors using
+    // 'this'
     public LibraryItem() {
         this("000", "Untitled", "General", "2026-01-01");
     }
@@ -37,12 +40,52 @@ abstract class LibraryItem implements Borrowable {
     }
 
     // [ENCAPSULATION - GETTERS & SETTERS]
-    public String getId() { return id; }
-    public String getTitle() { return title; }
-    public String getGenre() { return genre; }
-    public String getDateAdded() { return dateAdded; }
-    public boolean isAvailable() { return isAvailable; }
-    protected void setAvailable(boolean status) { this.isAvailable = status; }
+    public String getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public String getDateAdded() {
+        return dateAdded;
+    }
+
+    public boolean isAvailable() {
+        return isAvailable;
+    }
+
+    protected void setAvailable(boolean status) {
+        this.isAvailable = status;
+    }
 
     // [ABSTRACT METHOD] - Must be implemented by subclasses
     public abstract void showInfo();
+}
+
+// [INHERITANCE] - EBook inherits attributes and methods from LibraryItem
+class EBook extends LibraryItem {
+    private String author;
+    private String borrowerName = "";
+
+    public EBook(String id, String title, String genre, String dateAdded, String author) {
+        // [SUPER] - Calls parent constructor first
+        super(id, title, genre, dateAdded);
+        this.author = author;
+    }
+
+    // [METHOD OVERRIDING / POLYMORPHISM] - Specific implementation for EBook
+    @Override
+    public void borrowBook(String borrower) {
+        if (isAvailable()) {
+            setAvailable(false);
+            this.borrowerName = borrower;
+            System.out.println("Borrowed \"" + getTitle() + "\" by " + borrower + ".");
+        } else {
+            System.out.println("Sorry, \"" + getTitle() + "\" is already borrowed by " + borrowerName + ".");
+        }
