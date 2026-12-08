@@ -17,7 +17,6 @@ abstract class LibraryItem implements Borrowable {
     private String genre;
     private String dateAdded;
     private boolean isAvailable = true;
-
     // [STATIC FIELD] - Shared counter across all created items
     private static int itemCount = 0;
 
@@ -89,6 +88,7 @@ class EBook extends LibraryItem {
             System.out.println("Borrowed \"" + getTitle() + "\" by " + borrower + ".");
         } else {
             System.out.println("Sorry, \"" + getTitle() + "\" is already borrowed by " + borrowerName + ".");
+<<<<<<< HEAD
         }
     }
 
@@ -213,3 +213,6 @@ public class Main {
         sc.close();
     }
 }
+=======
+        }
+>>>>>>> d93f5d5c0451860f563913c21efa2b9de7fb3bb8
