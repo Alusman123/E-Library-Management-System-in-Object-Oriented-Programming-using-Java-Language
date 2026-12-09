@@ -157,3 +157,7 @@ System.out.println("8. Exit");
             if (choice.equals("1")) {
                 for (LibraryItem item : books) {
                     item.showInfo(); // Dynamic polymorphism
+                    }
+            } else if (choice.equals("2")) {
+                System.out.print("ID: "); String id = sc.nextLine();
+                System.out.print("Title: "); String title = sc.nextLine();
