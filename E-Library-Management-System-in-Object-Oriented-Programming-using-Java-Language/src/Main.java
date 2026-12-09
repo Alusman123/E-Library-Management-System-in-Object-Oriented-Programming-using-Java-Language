@@ -161,3 +161,24 @@ System.out.println("8. Exit");
             } else if (choice.equals("2")) {
                 System.out.print("ID: "); String id = sc.nextLine();
                 System.out.print("Title: "); String title = sc.nextLine();
+                System.out.print("Genre: "); String genre = sc.nextLine();
+                System.out.print("Date (YYYY-MM-DD): "); String date = sc.nextLine();
+                System.out.print("Author: "); String author = sc.nextLine();
+
+                books.add(new EBook(id, title, genre, date, author));
+                System.out.println("Book added!");
+            } else if (choice.equals("3")) {
+                System.out.print("Enter ID: ");
+                LibraryItem found = findBook(sc.nextLine());
+                if (found != null) found.showInfo();
+                else System.out.println("Book not found.");
+            } else if (choice.equals("4")) {
+                System.out.print("Enter Title keyword: ");
+                findBook(sc.nextLine(), true);
+            } else if (choice.equals("5")) {
+                System.out.print("Enter Book ID to borrow: ");
+                LibraryItem item = findBook(sc.nextLine());
+                if (item != null) {
+                    System.out.print("Your Name: ");
+                    item.borrowBook(sc.nextLine());
+                } else {
