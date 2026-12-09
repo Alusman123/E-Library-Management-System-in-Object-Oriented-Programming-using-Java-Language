@@ -1,27 +1,21 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-// [INTERFACE] - Defines standard borrowing actions
 interface Borrowable {
     void borrowBook(String borrower);
 
     void returnBook();
 }
 
-// [ABSTRACT CLASS] - Base blueprint for library items; cannot be instantiated
-// directly
 abstract class LibraryItem implements Borrowable {
-    // [ENCAPSULATION] - Private fields accessed via getters/setters
+
     private String id;
     private String title;
     private String genre;
     private String dateAdded;
     private boolean isAvailable = true;
-    // [STATIC FIELD] - Shared counter across all created items
     private static int itemCount = 0;
 
-    // [CONSTRUCTOR OVERLOADING] - Default and parameterized constructors using
-    // 'this'
     public LibraryItem() {
         this("000", "Untitled", "General", "2026-01-01");
     }
@@ -34,12 +28,10 @@ abstract class LibraryItem implements Borrowable {
         itemCount++;
     }
 
-    // [STATIC METHOD] - Called using the class name (LibraryItem.getItemCount())
     public static int getItemCount() {
         return itemCount;
     }
 
-    // [ENCAPSULATION - GETTERS & SETTERS]
     public String getId() {
         return id;
     }
@@ -64,22 +56,19 @@ abstract class LibraryItem implements Borrowable {
         this.isAvailable = status;
     }
 
-    // [ABSTRACT METHOD] - Must be implemented by subclasses
     public abstract void showInfo();
 }
 
-// [INHERITANCE] - EBook inherits attributes and methods from LibraryItem
 class EBook extends LibraryItem {
     private String author;
     private String borrowerName = "";
 
     public EBook(String id, String title, String genre, String dateAdded, String author) {
-        // [SUPER] - Calls parent constructor first
+
         super(id, title, genre, dateAdded);
         this.author = author;
     }
 
-    // [METHOD OVERRIDING / POLYMORPHISM] - Specific implementation for EBook
     @Override
     public void borrowBook(String borrower) {
         if (isAvailable()) {
@@ -110,12 +99,10 @@ class EBook extends LibraryItem {
     }
 }
 
-// [MAIN CLASS] - Must match Main.java filename
 public class Main {
-    // [POLYMORPHISM / UPCASTING] - List holds parent type LibraryItem
+
     static ArrayList<LibraryItem> books = new ArrayList<>();
 
-    // [METHOD OVERLOADING] - Same method name, different parameters
     static LibraryItem findBook(String id) {
         for (LibraryItem item : books) {
             if (item.getId().equalsIgnoreCase(id))
@@ -138,7 +125,6 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        // Sample books
         books.add(new EBook("B01", "Dosage of Serotonin", "Drama", "2026-10-15", "Vina"));
         books.add(new EBook("B02", "Java OOP Basics", "Education", "2026-08-20", "J. Cruz"));
 
@@ -157,7 +143,7 @@ public class Main {
 
             if (choice.equals("1")) {
                 for (LibraryItem item : books) {
-                    item.showInfo(); // Dynamic polymorphism
+                    item.showInfo();
                 }
             } else if (choice.equals("2")) {
                 System.out.print("ID: ");
